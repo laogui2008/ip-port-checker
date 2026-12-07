@@ -40,6 +40,17 @@ class PortCheckerApp:
         self.root = root
         self.root.title("IPv4 / IPv6 TCP 端口检测工具")
 
+        # 设置 Windows 窗口标题栏图标
+        if getattr(sys, "frozen", False):
+            ICON_DIR = getattr(sys, "_MEIPASS", BASE_DIR)
+        else:
+            ICON_DIR = BASE_DIR
+
+        icon_path = os.path.join(ICON_DIR, "icon.ico")
+
+        if os.path.exists(icon_path):
+            self.root.iconbitmap(icon_path)
+
         # 窗口尺寸
         window_width = 1050
         window_height = 810
